@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ark — The Agentic SDLC Platform</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0a0e14;
+  --teal: #2dd4bf;
+  --teal-lt: #5eead4;
+  --teal-xlt: #99f6e4;
+  --emerald: #34d399;
+  --emerald-lt: #6ee7b7;
+  --amber: #fbbf24;
+  --amber-lt: #fcd34d;
+  --ink: #eaf5f2;
+  --muted: rgba(226,245,240,0.46);
+  --hair: rgba(226,245,240,0.09);
+  --card: rgba(226,245,240,0.035);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  overflow: hidden;
+  height: 100vh;
+}
+
+.slide-container {
+  display: flex;
+  height: 100vh;
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.slide {
+  min-width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 72px 70px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* shared waterline motif */
+.slide::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0; height: 150px;
+  background: linear-gradient(to top, rgba(45,212,191,0.07), transparent);
+  pointer-events: none;
+}
+.slide::before {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 74px; height: 1px;
+  background: linear-gradient(to right, transparent, rgba(45,212,191,0.26) 20%, rgba(52,211,153,0.26) 80%, transparent);
+  pointer-events: none;
+}
+
+.nav {
+  position: fixed;
+  bottom: 22px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; gap: 12px; align-items: center;
+  z-index: 100;
+}
+.nav button {
+  background: rgba(45,212,191,0.08);
+  border: 1px solid rgba(45,212,191,0.22);
+  color: rgba(226,245,240,0.72);
+  padding: 8px 20px; border-radius: 8px;
+  cursor: pointer; font-size: 13px; letter-spacing: 0.02em;
+  transition: background 0.2s, color 0.2s;
+}
+.nav button:hover { background: rgba(45,212,191,0.18); color: #fff; }
+
+.slide-counter {
+  position: fixed; top: 22px; right: 40px;
+  font-size: 13px; color: rgba(226,245,240,0.32); letter-spacing: 0.08em;
+  z-index: 100;
+}
+
+.logo-mark {
+  position: fixed; top: 22px; left: 40px;
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em;
+  color: rgba(226,245,240,0.26); text-transform: uppercase;
+  z-index: 100;
+}
+.logo-mark b { color: var(--teal-lt); }
+
+.slide-label {
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--teal); margin-bottom: 11px;
+}
+
+.slide-headline {
+  font-size: 38px; font-weight: 800; line-height: 1.08; margin-bottom: 8px;
+  background: linear-gradient(120deg, #ffffff 0%, var(--teal-lt) 55%, var(--emerald) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+
+.slide-subline {
+  font-size: 14.5px; color: var(--muted); margin-bottom: 20px;
+  font-weight: 400; max-width: 820px; line-height: 1.5;
+}
+.slide-subline strong { color: rgba(226,245,240,0.82); font-weight: 600; }
+
+/* ─────────── SLIDE 1 — Title ─────────── */
+.slide-1 {
+  background:
+    radial-gradient(ellipse 70% 55% at 12% 22%, rgba(45,212,191,0.14) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 88% 85%, rgba(52,211,153,0.10) 0%, transparent 60%),
+    var(--bg);
+}
+.wordmark {
+  font-size: 84px; font-weight: 900; line-height: 0.95; letter-spacing: -0.03em;
+  margin-bottom: 4px;
+  background: linear-gradient(120deg, #ffffff 0%, var(--teal-lt) 45%, var(--emerald) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.tagline { font-size: 20px; font-weight: 600; color: var(--ink); margin-bottom: 16px; letter-spacing: -0.01em; }
+.tagline span { color: var(--teal-lt); }
+
+.def-box {
+  max-width: 780px; font-size: 14px; line-height: 1.55; color: rgba(226,245,240,0.6);
+  border-left: 2px solid rgba(45,212,191,0.5); padding: 3px 0 3px 16px; margin-bottom: 22px;
+}
+.def-box b { color: var(--ink); font-weight: 600; }
+
+.chips { display: flex; gap: 9px; flex-wrap: wrap; margin-bottom: 22px; }
+.chip {
+  background: rgba(45,212,191,0.06); border: 1px solid rgba(45,212,191,0.2);
+  border-radius: 8px; padding: 6px 13px; font-size: 12px; font-weight: 600;
+  color: rgba(226,245,240,0.66);
+}
+
+.pipe-strip { display: flex; align-items: center; gap: 3px; }
+.pipe-pill {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  padding: 7px 14px; border-radius: 8px;
+  background: rgba(226,245,240,0.04); border: 1px solid var(--hair); color: var(--teal-lt);
+}
+.pipe-arrow { color: rgba(226,245,240,0.28); font-size: 14px; font-weight: 700; padding: 0 3px; }
+.pipe-pill.pr { background: rgba(251,191,36,0.1); border-color: rgba(251,191,36,0.32); color: var(--amber-lt); }
+
+/* ─────────── SLIDE 2 — Why (before/after) ─────────── */
+.slide-2 { background: radial-gradient(ellipse 75% 60% at 85% 20%, rgba(251,191,36,0.07) 0%, transparent 60%), var(--bg); }
+
+.vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 1040px; }
+.vs-panel { border-radius: 14px; padding: 18px 20px; border: 1px solid var(--hair); background: var(--card); }
+.vs-panel.cold { border-top: 2px solid rgba(148,163,184,0.5); }
+.vs-panel.warm { border-top: 2px solid rgba(45,212,191,0.6); background: rgba(45,212,191,0.045); }
+.vs-title { display: flex; align-items: center; gap: 10px; font-size: 14.5px; font-weight: 700; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--hair); }
+.vs-panel.cold .vs-title { color: #cbd5e1; }
+.vs-panel.warm .vs-title { color: var(--teal-lt); }
+.vs-panel.cold svg { color: #94a3b8; }
+.vs-panel.warm svg { color: var(--teal); }
+
+.vs-row { display: flex; align-items: flex-start; gap: 10px; font-size: 12.5px; line-height: 1.45; margin-bottom: 9px; color: rgba(226,245,240,0.56); }
+.vs-row:last-child { margin-bottom: 0; }
+.vs-mark { flex-shrink: 0; margin-top: 1px; font-weight: 800; font-size: 12.5px; }
+.vs-panel.cold .vs-mark { color: #f87171; }
+.vs-panel.warm .vs-mark { color: var(--emerald); }
+.vs-row b { color: rgba(226,245,240,0.85); font-weight: 600; }
+
+/* ─────────── SLIDE 3 — Building blocks ─────────── */
+.slide-3 { background: radial-gradient(ellipse 70% 60% at 15% 80%, rgba(52,211,153,0.09) 0%, transparent 60%), var(--bg); }
+
+.blocks-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 1060px; }
+.block-card {
+  background: var(--card); border: 1px solid var(--hair); border-radius: 14px;
+  padding: 18px 20px; display: flex; flex-direction: column; gap: 8px;
+  border-top: 2px solid rgba(45,212,191,0.5); transition: border-color 0.2s, transform 0.2s;
+}
+.block-card:hover { border-top-color: var(--teal); transform: translateY(-2px); }
+.block-head { display: flex; align-items: center; gap: 11px; }
+.block-icon svg { color: var(--teal); }
+.block-title { font-size: 15.5px; font-weight: 700; color: var(--teal-xlt); }
+.block-desc { font-size: 12.5px; line-height: 1.5; color: rgba(226,245,240,0.55); }
+.block-desc b { color: rgba(226,245,240,0.82); font-weight: 600; }
+
+/* ─────────── SLIDE 4 — Anatomy of a flow ─────────── */
+.slide-4 { background: radial-gradient(ellipse 80% 60% at 85% 15%, rgba(45,212,191,0.09) 0%, transparent 62%), var(--bg); }
+
+.flow-row { display: flex; align-items: stretch; margin: 6px 0 16px; }
+.flow-node {
+  flex: 1; min-width: 0; background: var(--card); border: 1px solid var(--hair); border-radius: 11px;
+  padding: 10px 10px 22px; display: flex; flex-direction: column; gap: 4px;
+  border-top: 2px solid rgba(45,212,191,0.55); position: relative;
+}
+.flow-node.gate { border-top-color: rgba(251,191,36,0.7); background: rgba(251,191,36,0.045); }
+.flow-node.act  { border-top-color: rgba(52,211,153,0.7); background: rgba(52,211,153,0.05); }
+.flow-kind { font-size: 8.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); }
+.flow-node.gate .flow-kind { color: var(--amber); }
+.flow-node.act .flow-kind { color: var(--emerald); }
+.flow-name { font-size: 12.5px; font-weight: 700; color: #e6f2ef; }
+.flow-sub { font-size: 10px; color: rgba(226,245,240,0.42); line-height: 1.35; }
+.flow-rework { position: absolute; bottom: 7px; left: 10px; font-size: 8.5px; font-weight: 700; color: var(--amber); letter-spacing: 0.03em; }
+.flow-arrow { display: flex; align-items: center; padding: 0 2px; color: rgba(226,245,240,0.28); font-size: 13px; font-weight: 700; }
+
+.flow-bullets { display: flex; flex-direction: column; gap: 8px; max-width: 1000px; }
+.flow-bullet { display: flex; align-items: flex-start; gap: 10px; font-size: 12.5px; color: rgba(226,245,240,0.56); line-height: 1.45; }
+.flow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); flex-shrink: 0; margin-top: 5px; }
+.flow-bullet b { color: #e6f2ef; font-weight: 600; }
+.flow-bullet code { background: rgba(45,212,191,0.1); color: var(--teal-lt); padding: 1px 5px; border-radius: 5px; font-size: 11.5px; }
+
+/* ─────────── SLIDE 5 — Workspaces ─────────── */
+.slide-5 { background: radial-gradient(ellipse 70% 60% at 18% 30%, rgba(52,211,153,0.09) 0%, transparent 60%), var(--bg); }
+
+.ws-split { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; align-items: center; max-width: 1080px; }
+.ws-cards { display: flex; flex-direction: column; gap: 12px; }
+.ws-card { background: var(--card); border: 1px solid var(--hair); border-radius: 14px; padding: 15px 18px; border-left: 2px solid rgba(45,212,191,0.55); }
+.ws-card-title { display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 700; color: var(--teal-xlt); margin-bottom: 5px; }
+.ws-card-title svg { color: var(--teal); }
+.ws-card-desc { font-size: 12px; line-height: 1.5; color: rgba(226,245,240,0.55); }
+.ws-card-desc b { color: rgba(226,245,240,0.82); font-weight: 600; }
+
+.code-block {
+  background: rgba(4,8,12,0.6); border: 1px solid rgba(45,212,191,0.18); border-radius: 14px;
+  padding: 18px 20px; font-family: 'SF Mono', ui-monospace, Menlo, monospace; font-size: 12px;
+  line-height: 1.65; color: rgba(226,245,240,0.6);
+}
+.code-block .k { color: var(--teal-lt); }
+.code-block .s { color: var(--amber-lt); }
+.code-block .c { color: rgba(226,245,240,0.32); }
+.code-cap { margin-top: 11px; font-size: 12px; color: rgba(226,245,240,0.5); text-align: center; }
+.code-cap b { color: var(--teal-lt); font-weight: 600; }
+
+/* ─────────── SLIDE 6 — Governance ─────────── */
+.slide-6 { background: radial-gradient(ellipse 75% 60% at 85% 80%, rgba(251,191,36,0.06) 0%, transparent 60%), var(--bg); }
+
+.gov-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 1060px; }
+.gov-card { background: var(--card); border: 1px solid var(--hair); border-radius: 14px; padding: 17px 18px; border-top: 2px solid rgba(45,212,191,0.5); display: flex; flex-direction: column; gap: 7px; }
+.gov-card.finale { border-top-color: rgba(251,191,36,0.6); background: rgba(251,191,36,0.05); justify-content: center; }
+.gov-head { display: flex; align-items: center; gap: 10px; }
+.gov-head svg { color: var(--teal); }
+.gov-title { font-size: 14px; font-weight: 700; color: var(--teal-xlt); }
+.gov-desc { font-size: 12px; line-height: 1.5; color: rgba(226,245,240,0.55); }
+.gov-desc b { color: rgba(226,245,240,0.82); font-weight: 600; }
+.gov-desc code { background: rgba(251,191,36,0.12); color: var(--amber-lt); padding: 1px 6px; border-radius: 5px; font-size: 11px; }
+.gov-finale-text { font-size: 16px; font-weight: 700; line-height: 1.35; color: var(--amber-lt); }
+.gov-finale-sub { font-size: 12px; color: rgba(226,245,240,0.5); margin-top: 7px; line-height: 1.45; }
+
+/* ─────────── SLIDE 7 — Proof ─────────── */
+.slide-7 { background: radial-gradient(ellipse 70% 60% at 15% 25%, rgba(45,212,191,0.1) 0%, transparent 60%), var(--bg); }
+
+.proof-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.proof-card { background: var(--card); border: 1px solid var(--hair); border-radius: 16px; padding: 18px 17px; display: flex; flex-direction: column; }
+.proof-card.c1 { border-top: 2px solid rgba(52,211,153,0.6); }
+.proof-card.c2 { border-top: 2px solid rgba(45,212,191,0.6); }
+.proof-card.c3 { border-top: 2px solid rgba(56,189,248,0.6); }
+.proof-card.c4 { border-top: 2px solid rgba(251,191,36,0.6); }
+.proof-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--hair); font-size: 13px; font-weight: 700; }
+.proof-card.c1 .proof-head { color: var(--emerald-lt); } .proof-card.c1 svg { color: var(--emerald); }
+.proof-card.c2 .proof-head { color: var(--teal-lt); }    .proof-card.c2 svg { color: var(--teal); }
+.proof-card.c3 .proof-head { color: #7dd3fc; }           .proof-card.c3 svg { color: #38bdf8; }
+.proof-card.c4 .proof-head { color: var(--amber-lt); }   .proof-card.c4 svg { color: var(--amber); }
+.proof-stat { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; margin-bottom: 4px; }
+.proof-card.c1 .proof-stat { color: var(--emerald); }
+.proof-card.c2 .proof-stat { color: var(--teal); }
+.proof-card.c3 .proof-stat { color: #38bdf8; }
+.proof-card.c4 .proof-stat { color: var(--amber); font-size: 24px; }
+.proof-stat-label { font-size: 11px; color: rgba(226,245,240,0.34); margin-bottom: 13px; }
+.proof-desc { font-size: 12px; line-height: 1.5; color: rgba(226,245,240,0.55); }
+
+/* ─────────── SLIDE 8 — Onboard ─────────── */
+.slide-8 {
+  background:
+    radial-gradient(ellipse at 18% 60%, rgba(45,212,191,0.1) 0%, transparent 55%),
+    radial-gradient(ellipse at 82% 25%, rgba(52,211,153,0.08) 0%, transparent 55%),
+    var(--bg);
+}
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; margin-bottom: 20px; }
+.step-card { background: var(--card); border: 1px solid var(--hair); border-radius: 14px; padding: 17px 16px; border-top: 2px solid rgba(45,212,191,0.5); }
+.step-num { font-size: 12.5px; font-weight: 800; color: var(--teal); letter-spacing: 0.1em; margin-bottom: 9px; }
+.step-title { font-size: 14px; font-weight: 700; color: #e6f2ef; margin-bottom: 6px; }
+.step-desc { font-size: 11.5px; line-height: 1.5; color: rgba(226,245,240,0.5); }
+.step-desc code { background: rgba(45,212,191,0.1); color: var(--teal-lt); padding: 1px 5px; border-radius: 4px; font-size: 11px; }
+
+.drive-strip { display: flex; align-items: center; gap: 14px; padding: 13px 20px; background: rgba(45,212,191,0.06); border: 1px solid rgba(45,212,191,0.2); border-radius: 12px; margin-bottom: 18px; }
+.drive-label { font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.drive-verbs { display: flex; align-items: center; gap: 6px; }
+.drive-verb { font-size: 13px; font-weight: 700; color: var(--teal-lt); }
+.drive-arrow { color: rgba(226,245,240,0.3); font-weight: 700; }
+
+.cta { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.cta-main { font-size: 19px; font-weight: 700; color: #e6f2ef; }
+.cta-main span { color: var(--teal-lt); }
+.cta-sub { font-size: 12.5px; color: rgba(226,245,240,0.45); }
+</style>
+</head>
+<body>
+
+<div class="logo-mark">Paytm · Foundry <b>Ark</b></div>
+<div class="slide-counter" id="counter">1 / 8</div>
+
+<div class="slide-container" id="slides">
+
+  <!-- ═══════════ SLIDE 1 — Title ═══════════ -->
+  <div class="slide slide-1">
+    <div class="slide-label">The Agentic SDLC Platform</div>
+    <div class="wordmark">Ark</div>
+    <div class="tagline">Fleets of AI agents that run your software lifecycle — <span>on real compute, on your repos.</span></div>
+
+    <div class="def-box">
+      Describe a repo, its tools, and a flow <b>once</b>. Dispatch a ticket — a fleet of agents
+      <b>explores, plans, builds, tests, and opens a reviewed PR</b>. You steer at the gates.
+    </div>
+
+    <div class="chips">
+      <div class="chip">Multi-agent flows</div>
+      <div class="chip">Real workspaces</div>
+      <div class="chip">Managed compute</div>
+      <div class="chip">Tenant-isolated</div>
+      <div class="chip">Cost-attributed</div>
+    </div>
+
+    <div class="pipe-strip">
+      <div class="pipe-pill">Explore</div><div class="pipe-arrow">→</div>
+      <div class="pipe-pill">Plan</div><div class="pipe-arrow">→</div>
+      <div class="pipe-pill">Build</div><div class="pipe-arrow">→</div>
+      <div class="pipe-pill">Review</div><div class="pipe-arrow">→</div>
+      <div class="pipe-pill pr">Pull Request</div>
+    </div>
+  </div>
+
+  <!-- ═══════════ SLIDE 2 — Why Ark ═══════════ -->
+  <div class="slide slide-2">
+    <div class="slide-label">Why Ark</div>
+    <div class="slide-headline" style="font-size:33px;">Coding agents are easy.<br>Running them at team scale isn't.</div>
+    <div class="slide-subline" style="margin-bottom:16px;">The hard part was never the model — it's giving agents real repos, real tools, isolation, gates and cost visibility. <strong>Ark is that plumbing.</strong></div>
+
+    <div class="vs-grid">
+      <div class="vs-panel cold">
+        <div class="vs-title">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          An agent on your laptop
+        </div>
+        <div class="vs-row"><span class="vs-mark">✕</span><span>Runs as you, with your creds — <b>no isolation, no audit trail</b></span></div>
+        <div class="vs-row"><span class="vs-mark">✕</span><span>Setup can't be shared — every teammate re-plumbs tools &amp; keys</span></div>
+        <div class="vs-row"><span class="vs-mark">✕</span><span>No real build/test feedback — it reads stdout and <b>guesses</b></span></div>
+        <div class="vs-row"><span class="vs-mark">✕</span><span>One machine, one task — doesn't scale past one person</span></div>
+        <div class="vs-row"><span class="vs-mark">✕</span><span>No gates, no cost visibility, no notifications</span></div>
+      </div>
+      <div class="vs-panel warm">
+        <div class="vs-title">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          The same agent on Ark
+        </div>
+        <div class="vs-row"><span class="vs-mark">✓</span><span><b>Isolated compute per session</b>, scoped to a tenant</span></div>
+        <div class="vs-row"><span class="vs-mark">✓</span><span>Workspace defined once — repos, tools, secrets, actions — reused by everyone</span></div>
+        <div class="vs-row"><span class="vs-mark">✓</span><span>Typed actions return <b>real junit / eslint reports</b> the agent iterates on</span></div>
+        <div class="vs-row"><span class="vs-mark">✓</span><span>A fleet runs many flows in parallel, across teams</span></div>
+        <div class="vs-row"><span class="vs-mark">✓</span><span>Human gates, per-call cost attribution, Slack notify + control</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ SLIDE 3 — Building blocks ═══════════ -->
+  <div class="slide slide-3">
+    <div class="slide-label">The Mental Model</div>
+    <div class="slide-headline">Six building blocks</div>
+    <div class="slide-subline">Everything in Ark is one of these. Learn them once and the whole platform reads clearly.</div>
+
+    <div class="blocks-grid">
+      <div class="block-card">
+        <div class="block-head">
+          <span class="block-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg></span>
+          <span class="block-title">Workspaces</span>
+        </div>
+        <div class="block-desc"><span>Repos + tools + secrets + codegraph + named <b>actions</b>, materialized fresh per session.</span></div>
+      </div>
+      <div class="block-card">
+        <div class="block-head">
+          <span class="block-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7 7l4 9M17 7l-4 9"/></svg></span>
+          <span class="block-title">Flows</span>
+        </div>
+        <div class="block-desc"><span>A <b>DAG</b> of agent + action stages with typed artifact handoff and rework loops.</span></div>
+      </div>
+      <div class="block-card">
+        <div class="block-head">
+          <span class="block-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></span>
+          <span class="block-title">Sessions</span>
+        </div>
+        <div class="block-desc"><span>One dispatched run of a flow on a workspace — <b>live, inspectable, steerable.</b></span></div>
+      </div>
+      <div class="block-card">
+        <div class="block-head">
+          <span class="block-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="10" rx="2"/><line x1="7" y1="20" x2="17" y2="20"/><line x1="12" y1="14" x2="12" y2="20"/><circle cx="7.5" cy="9" r="0.6" fill="currentColor"/></svg></span>
+          <span class="block-title">Compute</span>
+        </div>
+        <div class="block-desc"><span>Managed placements (kind × isolation) that can <b>reach your repos</b>. Real machines.</span></div>
+      </div>
+      <div class="block-card">
+        <div class="block-head">
+          <span class="block-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+          <span class="block-title">Secrets</span>
+        </div>
+        <div class="block-desc"><span>Hierarchical: resolve <b>user → team → tenant</b> at dispatch. Narrowest wins, never global.</span></div>
+      </div>
+      <div class="block-card">
+        <div class="block-head">
+          <span class="block-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+          <span class="block-title">Connectors</span>
+        </div>
+        <div class="block-desc"><span>Bridges to your tools — <b>notify and steer agents from Slack</b>, no console needed.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ SLIDE 4 — Anatomy of a flow ═══════════ -->
+  <div class="slide slide-4">
+    <div class="slide-label">Flows</div>
+    <div class="slide-headline" style="font-size:31px;">A flow is a DAG of agents — with memory and feedback</div>
+    <div class="slide-subline" style="margin-bottom:10px;">The flagship <strong>ark-feature</strong> flow — Ark implementing Ark. Each stage hands typed artifacts to the next; reviewers can route work back before anything reaches a PR.</div>
+
+    <div class="flow-row">
+      <div class="flow-node"><div class="flow-kind">Agent</div><div class="flow-name">Explore</div><div class="flow-sub">Map the code &amp; ticket</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node"><div class="flow-kind">Agent</div><div class="flow-name">Plan</div><div class="flow-sub">Write the approach</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node gate"><div class="flow-kind">Gate</div><div class="flow-name">Plan-review</div><div class="flow-sub">Scrutinize before code</div><div class="flow-rework">↩ rework</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node"><div class="flow-kind">Agent</div><div class="flow-name">Implement</div><div class="flow-sub">Code + tests</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node gate"><div class="flow-kind">Gate</div><div class="flow-name">Review</div><div class="flow-sub">Verify the diff</div><div class="flow-rework">↩ rework</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node"><div class="flow-kind">Agent</div><div class="flow-name">PR-prep</div><div class="flow-sub">Polish &amp; describe</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node act"><div class="flow-kind">Action</div><div class="flow-name">PR</div><div class="flow-sub">Open the pull request</div></div>
+    </div>
+
+    <div class="flow-bullets">
+      <div class="flow-bullet"><div class="flow-dot"></div><span><b>Typed artifact handoff</b> — each stage consumes the prior stage's artifacts (<code>.ark/artifacts/</code>) and produces its own. The plan is a real file the reviewer reads.</span></div>
+      <div class="flow-bullet"><div class="flow-dot"></div><span><b>Feedback loops</b> — <code>on_red</code> back-edges + <code>max_iterations</code> let a reviewer route work back (plan-review → plan, review → implement) so design is checked before code and gates re-run before a PR.</span></div>
+      <div class="flow-bullet"><div class="flow-dot"></div><span><b>Fully inspectable</b> — every artifact and action result shows up in the session's live event trail. Nothing happens off-camera.</span></div>
+    </div>
+  </div>
+
+  <!-- ═══════════ SLIDE 5 — Workspaces up close ═══════════ -->
+  <div class="slide slide-5">
+    <div class="slide-label">Workspaces</div>
+    <div class="slide-headline" style="font-size:31px;">Real repos. Real tools. Structured actions.</div>
+    <div class="slide-subline" style="margin-bottom:18px;">A workspace is why an agent on Ark does better work than one on a laptop — it acts against your actual toolchain and gets machine-readable results back.</div>
+
+    <div class="ws-split">
+      <div class="ws-cards">
+        <div class="ws-card">
+          <div class="ws-card-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7h-9L9 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/></svg>Repos + tools, per session</div>
+          <div class="ws-card-desc"><span>jdk, node, android-sdk, plus services like mock-servers &amp; tunnels — <b>materialized on the compute, torn down after.</b></span></div>
+        </div>
+        <div class="ws-card">
+          <div class="ws-card-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Typed actions</div>
+          <div class="ws-card-desc"><span><b>run_unit_tests / run_lint / run_build</b> are structured tools returning junit-xml / eslint-json — agents iterate on real failures, not stdout.</span></div>
+        </div>
+        <div class="ws-card">
+          <div class="ws-card-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M6 8.5v3a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-3M12 13.5v2"/></svg>Codegraph</div>
+          <div class="ws-card-desc"><span>The repo is indexed so agents <b>query structure &amp; semantics</b> instead of grepping blindly.</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="code-block">
+<span class="k">workspace</span>: android-app<br>
+<span class="k">repos</span>:<br>
+&nbsp;&nbsp;- paytm-money-android <span class="c">@ develop</span><br>
+<span class="k">tools</span>: [jdk-17, android-sdk, node-20]<br>
+<span class="k">actions</span>:<br>
+&nbsp;&nbsp;<span class="k">run_unit_tests</span>: { report: <span class="s">junit-xml</span> }<br>
+&nbsp;&nbsp;<span class="k">run_lint</span>: &nbsp;&nbsp;&nbsp;&nbsp;{ report: <span class="s">eslint-json</span> }<br>
+&nbsp;&nbsp;<span class="k">run_build</span>: &nbsp;&nbsp;&nbsp;{ artifact: <span class="s">apk</span> }<br>
+<span class="k">codegraph</span>: on<br>
+        </div>
+        <div class="code-cap"><span>Write this <b>once</b>. Every session and flow reuses it.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ SLIDE 6 — Governance ═══════════ -->
+  <div class="slide slide-6">
+    <div class="slide-label">Safe by Construction</div>
+    <div class="slide-headline">The guardrails aren't bolted on</div>
+    <div class="slide-subline">Isolation, secrets, gates and cost tracking are properties of the platform — the reasons a team can hand it real repos.</div>
+
+    <div class="gov-grid">
+      <div class="gov-card">
+        <div class="gov-head"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span class="gov-title">Tenant isolation</span></div>
+        <div class="gov-desc"><span>Everything is scoped to your tenant credential. Teams never see each other's repos, secrets, or sessions.</span></div>
+      </div>
+      <div class="gov-card">
+        <div class="gov-head"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span class="gov-title">Hierarchical secrets</span></div>
+        <div class="gov-desc"><span>Resolve <b>user → team → tenant</b> at dispatch; narrowest wins. Never global, never in the repo.</span></div>
+      </div>
+      <div class="gov-card">
+        <div class="gov-head"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span class="gov-title">Human gates</span></div>
+        <div class="gov-desc"><span><code>approve</code> / <code>reject</code> / <code>steer</code>. Agents pause at review stages — nothing merges without a human.</span></div>
+      </div>
+      <div class="gov-card">
+        <div class="gov-head"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span class="gov-title">Cost attribution</span></div>
+        <div class="gov-desc"><span>Every model call attributed to <b>team, use-case &amp; wallet</b> — full per-session cost visibility.</span></div>
+      </div>
+      <div class="gov-card">
+        <div class="gov-head"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="gov-title">Connectors</span></div>
+        <div class="gov-desc"><span>Session start, gate, and completion land in Slack; reply in-thread to drive the agent. No VPN, no console.</span></div>
+      </div>
+      <div class="gov-card finale">
+        <div class="gov-finale-text">The plumbing is the product.</div>
+        <div class="gov-finale-sub">Built as a platform, not a script — which is exactly what makes it safe to adopt.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ SLIDE 7 — Proof ═══════════ -->
+  <div class="slide slide-7">
+    <div class="slide-label">In Production Today</div>
+    <div class="slide-headline" style="font-size:34px;">Not a demo — a fleet already at work</div>
+    <div class="slide-subline">Real flows, real repos, real PRs — across four teams and counting.</div>
+
+    <div class="proof-grid">
+      <div class="proof-card c1">
+        <div class="proof-head"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>Autonomous crash loop</div>
+        <div class="proof-stat">100+</div>
+        <div class="proof-stat-label">crashes auto-filed as Jira tickets</div>
+        <div class="proof-desc"><span>Android: crash signal → deduped ticket → fix agent dispatched, every 30 min. Humans enter only at PR review.</span></div>
+      </div>
+      <div class="proof-card c2">
+        <div class="proof-head"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Mutual Funds</div>
+        <div class="proof-stat">1st</div>
+        <div class="proof-stat-label">team beyond Android on Ark</div>
+        <div class="proof-desc"><span>First engineer outside Android dispatching real tickets — produced a review-approved patch on a live backend endpoint.</span></div>
+      </div>
+      <div class="proof-card c3">
+        <div class="proof-head"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/></svg>Web + MiniApp</div>
+        <div class="proof-stat">2</div>
+        <div class="proof-stat-label">frontend workspaces built &amp; validated</div>
+        <div class="proof-desc"><span>equity-web-app and the frontend-monorepo minis — full toolchains as typed actions, codegraph-indexed.</span></div>
+      </div>
+      <div class="proof-card c4">
+        <div class="proof-head"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3"/></svg>Inference gateway</div>
+        <div class="proof-stat">own gateway</div>
+        <div class="proof-stat-label">Ark coded on Paytm's own models</div>
+        <div class="proof-desc"><span>Full coding flows ran end-to-end through Paytm's own inference gateway — every call cost-attributed. Model choice is config, not a rebuild.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ SLIDE 8 — Onboard ═══════════ -->
+  <div class="slide slide-8">
+    <div class="slide-label">Adopt Ark</div>
+    <div class="slide-headline" style="font-size:34px;">Onboarding is a YAML and a dispatch</div>
+    <div class="slide-subline">No account setup, no CI to build, no ECR. Four steps from "here's my repo" to "here's a reviewed PR."</div>
+
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-title">Describe your workspace</div>
+        <div class="step-desc"><span>Repos + tools + actions in a YAML. Add codegraph. That's the whole setup.</span></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-title">Pick or compose a flow</div>
+        <div class="step-desc"><span>Reuse <code>ark-feature</code>, or wire your own DAG of agent + review stages.</span></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-title">Dispatch a ticket</div>
+        <div class="step-desc"><span>Start a session with a flow, workspace &amp; compute. The fleet takes it from there.</span></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <div class="step-title">Steer at the gates</div>
+        <div class="step-desc"><span>Watch the artifact trail; approve / reject / steer — from Slack if you like.</span></div>
+      </div>
+    </div>
+
+    <div class="drive-strip">
+      <div class="drive-label">Driving model</div>
+      <div class="drive-verbs">
+        <span class="drive-verb">Discover</span><span class="drive-arrow">→</span>
+        <span class="drive-verb">Dispatch</span><span class="drive-arrow">→</span>
+        <span class="drive-verb">Watch</span><span class="drive-arrow">→</span>
+        <span class="drive-verb">Steer</span>
+      </div>
+    </div>
+
+    <div class="cta">
+      <div class="cta-main">Bring a repo and a ticket. <span>We'll have a reviewed PR to look at together.</span></div>
+      <div class="cta-sub">Foundry team · #pml-foundry</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="nav">
+  <button onclick="prev()">&#8592; Prev</button>
+  <button onclick="next()">Next &#8594;</button>
+</div>
+
+<script>
+  let current = 0;
+  const total = 8;
+
+  function go(n) {
+    current = Math.max(0, Math.min(total - 1, n));
+    document.getElementById('slides').style.transform = `translateX(-${current * 100}vw)`;
+    document.getElementById('counter').textContent = `${current + 1} / ${total}`;
+  }
+  function next() { go(current + 1); }
+  function prev() { go(current - 1); }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { next(); e.preventDefault(); }
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   prev();
+  });
+</script>
+
+</body>
+</html>
