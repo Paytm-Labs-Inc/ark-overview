@@ -174,12 +174,18 @@ body {
 .fc-legend i.agent { background: var(--teal); }
 .fc-legend i.manual { background: var(--amber); }
 .fc-legend i.act { background: var(--emerald); }
-.flows-wrap { display: flex; flex-direction: column; gap: 11px; }
-.fc-head { display: flex; align-items: baseline; gap: 9px; margin-bottom: 4px; }
-.fc-name { font-size: 12.5px; font-weight: 800; color: var(--teal-xlt); }
-.fc-tag { font-size: 10px; color: var(--muted); }
+.flows-wrap { display: flex; flex-direction: column; gap: 9px; max-height: 66vh; overflow-y: auto; padding-right: 4px; }
+.flowchart { border: 1px solid var(--hair); border-radius: 11px; background: rgba(226,245,240,0.02); overflow: hidden; }
+.flowchart[open] { border-color: rgba(45,212,191,0.28); background: rgba(45,212,191,0.03); }
+.fc-head { display: flex; align-items: center; gap: 9px; padding: 11px 15px; cursor: pointer; list-style: none; user-select: none; transition: background 0.15s; }
+.fc-head::-webkit-details-marker { display: none; }
+.fc-head:hover { background: rgba(45,212,191,0.06); }
+.fc-chevron { color: var(--teal); font-size: 11px; flex: 0 0 auto; transition: transform 0.2s; }
+.flowchart[open] > .fc-head .fc-chevron { transform: rotate(90deg); }
+.fc-name { font-size: 13px; font-weight: 800; color: var(--teal-xlt); }
+.fc-tag { font-size: 10.5px; color: var(--muted); }
 .fc-count { font-size: 9.5px; color: var(--teal); font-weight: 700; margin-left: auto; }
-.fc-track { display: flex; align-items: stretch; gap: 3px; overflow-x: auto; padding-bottom: 3px; }
+.fc-track { display: flex; align-items: stretch; gap: 3px; overflow-x: auto; padding: 2px 15px 14px; }
 .fc-track::-webkit-scrollbar { height: 5px; }
 .fc-track::-webkit-scrollbar-thumb { background: rgba(45,212,191,0.25); border-radius: 3px; }
 .fc-node {
@@ -233,6 +239,32 @@ body {
 .session-link:hover { background: rgba(45,212,191,0.18); color: #fff; }
 .session-link b { color: #fff; font-weight: 700; }
 
+/* ─────────── SLIDE (stats) — Traction ─────────── */
+.slide-stats {
+  background:
+    radial-gradient(ellipse 70% 55% at 15% 25%, rgba(45,212,191,0.11) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 85% 82%, rgba(52,211,153,0.09) 0%, transparent 60%),
+    var(--bg);
+}
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 1120px; margin-bottom: 24px; }
+.stat-card { background: var(--card); border: 1px solid var(--hair); border-radius: 16px; padding: 26px 22px; border-top: 2px solid rgba(45,212,191,0.5); display: flex; flex-direction: column; gap: 8px; transition: transform 0.2s; }
+.stat-card:hover { transform: translateY(-2px); }
+.stat-card.s1 { border-top-color: rgba(52,211,153,0.7); }
+.stat-card.s2 { border-top-color: rgba(45,212,191,0.7); }
+.stat-card.s3 { border-top-color: rgba(56,189,248,0.7); }
+.stat-card.s4 { border-top-color: rgba(251,191,36,0.7); }
+.stat-num { font-size: 54px; font-weight: 900; letter-spacing: -0.03em; line-height: 1; }
+.stat-card.s1 .stat-num { color: var(--emerald); }
+.stat-card.s2 .stat-num { color: var(--teal); }
+.stat-card.s3 .stat-num { color: #38bdf8; }
+.stat-card.s4 .stat-num { color: var(--amber); }
+.stat-lbl { font-size: 13px; font-weight: 600; color: rgba(226,245,240,0.58); }
+.biz-strip { display: flex; align-items: center; gap: 18px; max-width: 1120px; flex-wrap: wrap; }
+.biz-label { font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); flex: 0 0 auto; }
+.biz-chips { display: flex; gap: 12px; flex-wrap: wrap; }
+.biz-chip { display: flex; flex-direction: column; gap: 2px; background: rgba(45,212,191,0.07); border: 1px solid rgba(45,212,191,0.25); border-radius: 12px; padding: 10px 18px; font-size: 17px; font-weight: 800; color: var(--teal-lt); }
+.biz-chip small { font-size: 10px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+
 /* ─────────── SLIDE 6 — Demo ─────────── */
 .slide-6 {
   background:
@@ -255,7 +287,7 @@ body {
 <body>
 
 <div class="logo-mark">Paytm · Foundry <b>Ark</b></div>
-<div class="slide-counter" id="counter">1 / 6</div>
+<div class="slide-counter" id="counter">1 / 7</div>
 
 <div class="slide-container" id="slides">
 
@@ -358,8 +390,8 @@ body {
 
     <div class="flows-wrap">
 
-      <div class="flowchart">
-        <div class="fc-head"><span class="fc-name">ark-feature</span><span class="fc-tag">Ark implementing Ark</span><span class="fc-count">9 stages</span></div>
+      <details class="flowchart">
+        <summary class="fc-head"><span class="fc-chevron">▸</span><span class="fc-name">ark-feature</span><span class="fc-tag">Ark implementing Ark</span><span class="fc-count">9 stages</span></summary>
         <div class="fc-track">
           <div class="fc-node"><span class="fc-num">1</span><div class="fc-kind">Agent</div><div class="fc-stage">triage</div><div class="fc-agent">ark-triager</div></div>
           <div class="fc-arrow">→</div>
@@ -379,10 +411,10 @@ body {
           <div class="fc-arrow">→</div>
           <div class="fc-node act"><span class="fc-num">9</span><div class="fc-kind">Action</div><div class="fc-stage">pr</div><div class="fc-agent">create_pr</div></div>
         </div>
-      </div>
+      </details>
 
-      <div class="flowchart">
-        <div class="fc-head"><span class="fc-name">pml-security</span><span class="fc-tag">Vulnerability fix pipeline</span><span class="fc-count">7 stages</span></div>
+      <details class="flowchart">
+        <summary class="fc-head"><span class="fc-chevron">▸</span><span class="fc-name">pml-security</span><span class="fc-tag">Vulnerability fix pipeline</span><span class="fc-count">7 stages</span></summary>
         <div class="fc-track">
           <div class="fc-node"><span class="fc-num">1</span><div class="fc-kind">Agent</div><div class="fc-stage">ingest</div><div class="fc-agent">pml-vuln-ingester</div></div>
           <div class="fc-arrow">→</div>
@@ -398,10 +430,10 @@ body {
           <div class="fc-arrow">→</div>
           <div class="fc-node act"><span class="fc-num">7</span><div class="fc-kind">Action</div><div class="fc-stage">pr</div><div class="fc-agent">create_pr</div></div>
         </div>
-      </div>
+      </details>
 
-      <div class="flowchart">
-        <div class="fc-head"><span class="fc-name">ru</span><span class="fc-tag">Ticket → reviewed change</span><span class="fc-count">8 stages</span></div>
+      <details class="flowchart">
+        <summary class="fc-head"><span class="fc-chevron">▸</span><span class="fc-name">ru</span><span class="fc-tag">Ticket → reviewed change</span><span class="fc-count">8 stages</span></summary>
         <div class="fc-track">
           <div class="fc-node"><span class="fc-num">1</span><div class="fc-kind">Agent</div><div class="fc-stage">intake</div><div class="fc-agent">ru-ticket-intake</div></div>
           <div class="fc-arrow">→</div>
@@ -419,10 +451,10 @@ body {
           <div class="fc-arrow">→</div>
           <div class="fc-node"><span class="fc-num">8</span><div class="fc-kind">Agent</div><div class="fc-stage">qa-handoff</div><div class="fc-agent">worker · optional</div></div>
         </div>
-      </div>
+      </details>
 
-      <div class="flowchart">
-        <div class="fc-head"><span class="fc-name">inference</span><span class="fc-tag">Plan → ship → merge, with CI watch</span><span class="fc-count">11 stages</span></div>
+      <details class="flowchart">
+        <summary class="fc-head"><span class="fc-chevron">▸</span><span class="fc-name">inference</span><span class="fc-tag">Plan → ship → merge, with CI watch</span><span class="fc-count">11 stages</span></summary>
         <div class="fc-track">
           <div class="fc-node"><span class="fc-num">1</span><div class="fc-kind">Agent</div><div class="fc-stage">readiness</div><div class="fc-agent">inference-readiness</div></div>
           <div class="fc-arrow">→</div>
@@ -446,7 +478,7 @@ body {
           <div class="fc-arrow">→</div>
           <div class="fc-node manual"><span class="fc-num">11</span><div class="fc-kind">Manual</div><div class="fc-stage">pr-merge</div><div class="fc-agent">human gate</div></div>
         </div>
-      </div>
+      </details>
 
     </div>
   </div>
@@ -494,6 +526,30 @@ body {
     <a class="session-link" href="https://ark.internal.ap-south-1.platform.mlops.pai.mypaytm.com/t-5eeeecabccb1/sessions/s-uq5k9pxaot" target="_blank" rel="noopener">▶ <span>Open a real security-fix <b>session</b> — every stage, artifact and gate ↗</span></a>
   </div>
 
+  <!-- ═══════════ SLIDE (stats) — Traction ═══════════ -->
+  <div class="slide slide-stats">
+    <div class="slide-label">Traction</div>
+    <div class="slide-headline" style="font-size:36px;">Ark by the numbers</div>
+    <div class="slide-subline">Adoption across Paytm's businesses — teams, engineers, repos and custom flows, all in production.</div>
+
+    <div class="stats-grid">
+      <div class="stat-card s1"><div class="stat-num">21</div><div class="stat-lbl">Teams onboarded</div></div>
+      <div class="stat-card s2"><div class="stat-num">210</div><div class="stat-lbl">Engineers onboarded</div></div>
+      <div class="stat-card s3"><div class="stat-num">156</div><div class="stat-lbl">Repos onboarded</div></div>
+      <div class="stat-card s4"><div class="stat-num">105</div><div class="stat-lbl">Custom SDLC flows</div></div>
+    </div>
+
+    <div class="biz-strip">
+      <div class="biz-label">Businesses live</div>
+      <div class="biz-chips">
+        <span class="biz-chip">OCL<small>One97 Communications</small></span>
+        <span class="biz-chip">PML<small>Paytm Money</small></span>
+        <span class="biz-chip">PPSL<small>Paytm Payments Services</small></span>
+        <span class="biz-chip">FNDRY<small>Foundry</small></span>
+      </div>
+    </div>
+  </div>
+
   <!-- ═══════════ SLIDE 6 — Demo ═══════════ -->
   <div class="slide slide-6 top">
     <div class="slide-label">Demo</div>
@@ -512,7 +568,7 @@ body {
 
 <script>
   let current = 0;
-  const total = 6;
+  const total = 7;
 
   function go(n) {
     current = Math.max(0, Math.min(total - 1, n));
