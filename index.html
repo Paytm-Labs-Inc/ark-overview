@@ -112,6 +112,30 @@ body {
 }
 .slide-subline strong { color: rgba(226,245,240,0.82); font-weight: 600; }
 
+/* ─────────── SLIDE 0 — Cover ─────────── */
+.slide-cover {
+  background:
+    radial-gradient(ellipse 70% 55% at 15% 25%, rgba(45,212,191,0.16) 0%, transparent 60%),
+    radial-gradient(ellipse 65% 55% at 85% 80%, rgba(52,211,153,0.12) 0%, transparent 60%),
+    var(--bg);
+}
+.cover-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--teal); margin-bottom: 14px; }
+.cover-wordmark {
+  font-size: 108px; font-weight: 900; line-height: 0.92; letter-spacing: -0.04em; margin-bottom: 6px;
+  background: linear-gradient(120deg, #ffffff 0%, var(--teal-lt) 45%, var(--emerald) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.cover-tagline { font-size: 26px; font-weight: 700; color: var(--ink); margin-bottom: 18px; letter-spacing: -0.01em; }
+.cover-tagline span { color: var(--teal-lt); }
+.cover-sub { max-width: 730px; font-size: 15px; line-height: 1.55; color: rgba(226,245,240,0.6); margin-bottom: 26px; }
+.cover-pipe { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.cover-pipe .cp {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  padding: 8px 16px; border-radius: 9px; background: rgba(226,245,240,0.04); border: 1px solid var(--hair); color: var(--teal-lt);
+}
+.cover-pipe .cp.pr { background: rgba(251,191,36,0.1); border-color: rgba(251,191,36,0.32); color: var(--amber-lt); }
+.cover-pipe .cp-arw { color: rgba(226,245,240,0.28); font-size: 15px; font-weight: 700; padding: 0 3px; }
+
 /* ─────────── SLIDE 1 — What is Ark ─────────── */
 .slide-1 {
   background:
@@ -287,9 +311,24 @@ body {
 <body>
 
 <div class="logo-mark">Paytm · Foundry <b>Ark</b></div>
-<div class="slide-counter" id="counter">1 / 7</div>
+<div class="slide-counter" id="counter">1 / 8</div>
 
 <div class="slide-container" id="slides">
+
+  <!-- ═══════════ SLIDE 0 — Cover ═══════════ -->
+  <div class="slide slide-cover">
+    <div class="cover-eyebrow">Paytm · Foundry</div>
+    <div class="cover-wordmark">Ark</div>
+    <div class="cover-tagline">The Agentic <span>SDLC Platform</span></div>
+    <div class="cover-sub">Paytm's software factory — supervised AI agents running in parallel on real cloud compute, taking a ticket from plan to reviewed PR.</div>
+    <div class="cover-pipe">
+      <span class="cp">plan</span><span class="cp-arw">→</span>
+      <span class="cp">code</span><span class="cp-arw">→</span>
+      <span class="cp">test</span><span class="cp-arw">→</span>
+      <span class="cp">review</span><span class="cp-arw">→</span>
+      <span class="cp pr">PR</span>
+    </div>
+  </div>
 
   <!-- ═══════════ SLIDE 1 — What is Ark ═══════════ -->
   <div class="slide slide-1">
@@ -568,7 +607,7 @@ body {
 
 <script>
   let current = 0;
-  const total = 7;
+  const total = 8;
 
   function go(n) {
     current = Math.max(0, Math.min(total - 1, n));
