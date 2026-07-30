@@ -372,30 +372,37 @@ body {
       <div class="block-card">
         <div class="block-head">
           <span class="block-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg></span>
-          <span class="block-title">Workspaces</span>
+          <span class="block-title">Workspace</span>
         </div>
-        <div class="block-desc"><span>Repos + tools + secrets + codegraph + named <b>actions</b>, materialized fresh per session.</span></div>
+        <div class="block-desc"><span>Project repos, toolchain and install-commands <b>declared as code</b>, rebuilt fresh per task — no more "it worked on my machine, not yours."</span></div>
+      </div>
+      <div class="block-card">
+        <div class="block-head">
+          <span class="block-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4.5"/><circle cx="12" cy="3" r="1"/><line x1="9" y1="13" x2="9" y2="14.5"/><line x1="15" y1="13" x2="15" y2="14.5"/></svg></span>
+          <span class="block-title">Agent</span>
+        </div>
+        <div class="block-desc"><span>One AI worker: <b>one job, one model, a fixed tool list</b>. A specialist, not a generalist.</span></div>
       </div>
       <div class="block-card">
         <div class="block-head">
           <span class="block-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7 7l4 9M17 7l-4 9"/></svg></span>
-          <span class="block-title">Flows</span>
+          <span class="block-title">Flow</span>
         </div>
-        <div class="block-desc"><span>A <b>DAG</b> of agent + action stages with typed artifact handoff and rework loops.</span></div>
+        <div class="block-desc"><span>Your delivery pipeline as stages — <b>plan → code → test → review</b> — with rework loops when a gate fails. Each stage is an agent.</span></div>
       </div>
       <div class="block-card">
         <div class="block-head">
           <span class="block-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></span>
-          <span class="block-title">Sessions</span>
+          <span class="block-title">Session</span>
         </div>
-        <div class="block-desc"><span>One dispatched run of a flow on a workspace — <b>live, inspectable, steerable.</b></span></div>
+        <div class="block-desc"><span><b>One run of one flow for one ticket</b> — every stage, file and command saved.</span></div>
       </div>
       <div class="block-card">
         <div class="block-head">
           <span class="block-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="10" rx="2"/><line x1="7" y1="20" x2="17" y2="20"/><line x1="12" y1="14" x2="12" y2="20"/><circle cx="7.5" cy="9" r="0.6" fill="currentColor"/></svg></span>
           <span class="block-title">Compute</span>
         </div>
-        <div class="block-desc"><span>Managed placements (kind × isolation) that can <b>reach your repos</b>. Real machines.</span></div>
+        <div class="block-desc"><span>Where these agents run — <b>your machines, cloud VMs, or EC2</b>.</span></div>
       </div>
       <div class="block-card">
         <div class="block-head">
@@ -403,13 +410,6 @@ body {
           <span class="block-title">Secrets</span>
         </div>
         <div class="block-desc"><span>Hierarchical: resolve <b>user → team → tenant</b> at dispatch. Narrowest wins, never global.</span></div>
-      </div>
-      <div class="block-card">
-        <div class="block-head">
-          <span class="block-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
-          <span class="block-title">Connectors</span>
-        </div>
-        <div class="block-desc"><span>Bridges to your tools — <b>notify and steer agents from Slack</b>, no console needed.</span></div>
       </div>
     </div>
   </div>
